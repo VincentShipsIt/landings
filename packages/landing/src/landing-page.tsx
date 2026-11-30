@@ -1308,7 +1308,7 @@ function SiteFooter({ product }: ProductProps) {
           <ProductMark product={product} compact />
           <FooterByline product={product} />
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <a
             className="hover:text-foreground"
             href={`https://${product.domain}`}
@@ -1319,6 +1319,17 @@ function SiteFooter({ product }: ProductProps) {
           <a className="hover:text-foreground" href={product.repoUrl}>
             Source
           </a>
+          {product.privacyPolicyPath ? (
+            <>
+              <Separator orientation="vertical" className="h-4" />
+              <a
+                className="hover:text-foreground"
+                href={product.privacyPolicyPath}
+              >
+                Privacy
+              </a>
+            </>
+          ) : null}
           {product.xUrl && xHandle(product.xUrl) ? (
             <>
               <Separator orientation="vertical" className="h-4" />
