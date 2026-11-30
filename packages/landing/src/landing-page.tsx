@@ -126,16 +126,28 @@ export async function LandingPage({ product }: ProductProps) {
   ])
 
   return (
-    <main className="min-h-svh bg-background text-foreground">
+    <div className="min-h-svh bg-background text-foreground">
+      <a
+        className="sr-only z-50 rounded-md bg-background px-3 py-2 text-sm font-medium shadow-sm ring-1 ring-border focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        href="#main-content"
+      >
+        Skip to content
+      </a>
+      {/*
+        Header and footer sit outside <main> so they keep their banner and
+        contentinfo landmark roles; nested inside <main> they lose them.
+      */}
       <SiteHeader product={product} />
-      <Hero product={product} release={release} socialProof={socialProof} />
-      <ProviderSection product={product} />
-      <FeatureSection product={product} />
-      <PrivacySection product={product} />
-      <ProductGallery product={product} />
-      <AvailabilitySection product={product} release={release} />
+      <main id="main-content">
+        <Hero product={product} release={release} socialProof={socialProof} />
+        <ProviderSection product={product} />
+        <FeatureSection product={product} />
+        <PrivacySection product={product} />
+        <ProductGallery product={product} />
+        <AvailabilitySection product={product} release={release} />
+      </main>
       <SiteFooter product={product} />
-    </main>
+    </div>
   )
 }
 
@@ -1241,13 +1253,31 @@ function PreviewCard({ product }: ProductProps) {
 }
 
 /**
+ * The handle is the last path segment of `xUrl`. Trailing slashes, query strings
+ * and fragments are ignored so `https://x.com/name/` still yields `name`, and a
+ * bare host such as `https://x.com/` yields no handle instead of `x.com`.
+ */
+function xHandle(xUrl: string | undefined) {
+  if (!xUrl) return undefined
+
+  const handle = xUrl
+    .replace(/[?#].*$/, "")
+    .replace(/^https?:\/\/[^/]+/i, "")
+    .replace(/\/+$/, "")
+    .split("/")
+    .pop()
+
+  return handle || undefined
+}
+
+/**
  * Renders the byline with the author's name linked to their X profile. The name
  * is matched against the handle already carried by `xUrl` rather than stored as
  * its own field, so the two can never drift apart. A byline that does not name
  * the handle — or a product with no `xUrl` — degrades to plain text.
  */
 function FooterByline({ product }: ProductProps) {
-  const handle = product.xUrl?.split("/").pop()
+  const handle = xHandle(product.xUrl)
   const segments = handle ? product.footerNote.split(handle) : []
 
   if (!handle || segments.length < 2) {
@@ -1300,11 +1330,11 @@ function SiteFooter({ product }: ProductProps) {
               </a>
             </>
           ) : null}
-          {product.xUrl ? (
+          {product.xUrl && xHandle(product.xUrl) ? (
             <>
               <Separator orientation="vertical" className="h-4" />
               <a className="hover:text-foreground" href={product.xUrl}>
-                @{product.xUrl.split("/").pop()}
+                @{xHandle(product.xUrl)}
               </a>
             </>
           ) : null}
