@@ -12,9 +12,10 @@ export const WIRE_PROVIDERS = [
   "GitHub Copilot",
   "Muse Code",
   "Claude Platform",
+  "Antigravity",
 ] as const
 
-const newProviders = ["xAI", "Muse Code", "Claude Platform"]
+const newProviders = ["xAI", "Muse Code", "Claude Platform", "Antigravity"]
 
 export const newProviderFixture: ProfileDocument = {
   schema: 1,
@@ -29,7 +30,8 @@ export const newProviderFixture: ProfileDocument = {
   receipt: {
     tokens30d: 6,
     sessions: null,
-    models: newProviders.map((provider, index) => ({
+    // The receipt carries at most MAX_MODELS (3) models.
+    models: newProviders.slice(-3).map((provider, index) => ({
       provider,
       name: "synthetic-model",
       tokens: index + 1,

@@ -68,6 +68,7 @@ const KNOWN_PROVIDERS = new Set([
   "xAI",
   "Muse Code",
   "Claude Platform",
+  "Antigravity",
 ])
 
 // Same character sets as the app's sanitizers.
