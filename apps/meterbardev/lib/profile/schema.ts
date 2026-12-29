@@ -67,6 +67,7 @@ const KNOWN_PROVIDERS = new Set([
   "GitHub Copilot",
   "xAI",
   "Muse Code",
+  "Muse",
   "Claude Platform",
   "Antigravity",
 ])
