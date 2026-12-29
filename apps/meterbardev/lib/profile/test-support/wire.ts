@@ -11,11 +11,12 @@ export const WIRE_PROVIDERS = [
   "Z.ai Coding Plan",
   "GitHub Copilot",
   "Muse Code",
+  "Muse",
   "Claude Platform",
   "Antigravity",
 ] as const
 
-const newProviders = ["xAI", "Muse Code", "Claude Platform", "Antigravity"]
+const newProviders = ["xAI", "Muse Code", "Muse", "Claude Platform", "Antigravity"]
 
 export const newProviderFixture: ProfileDocument = {
   schema: 1,
